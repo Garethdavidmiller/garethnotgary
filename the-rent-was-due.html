@@ -120,6 +120,12 @@ body:is(.reader,.rent,.daylight,.station,:has(section:not(#fiction,#essays):targ
  section.book .tools{min-height:min(39vw,23dvh);align-items:flex-start}
  section:not(.book):not(#fiction,#essays) article{margin-top:max(20px,min(39vw - 65px,23dvh - 65px))}
 }
+
+@media(max-width:700px), (max-height:500px) and (pointer:coarse){
+ section.book:not(.pages){height:100dvh;padding-top:max(6px,env(safe-area-inset-top));gap:7px}
+ section.book:not(.pages) .tools{min-height:44px;align-items:center}
+ section.book:not(.pages) .paper{padding-block:12px max(10px,env(safe-area-inset-bottom));border-radius:7px 7px 0 0}
+}
 </style><body class="rent"><main><section id="the-rent-was-due"><a href="index.html#fiction">← Fiction</a>
 <article><h1>Fiction</h1><h2>The Rent Was Due</h2>
 <time datetime="2026-06">June 2026</time>
@@ -214,7 +220,12 @@ function openBook(){
  on(window,'pagehide',mark)
  on(back,'click',()=>{if(!paged)mark()})
  layout()
- const observer=new ResizeObserver(layout)
+ // Mobile browser bars change height while scrolling. Keep native scroll position.
+ let width=article.clientWidth
+ const observer=new ResizeObserver(()=>{
+  if(paged||width!==article.clientWidth)layout()
+  width=article.clientWidth
+ })
  observer.observe(article)
  close=()=>{
   if(!paged&&section.offsetWidth)mark()
